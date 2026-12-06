@@ -1,0 +1,29 @@
+name: release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ github.ref_name }}
+          body: |
+            ## 说明
+
+            界面汉化覆盖率约 80%–90%，不是实时词库。未覆盖的文案会保留英文，可以运行 `node src/cli.js harvest` 导出后自行补充。
+
+            ## 下载
+
+            下载下面的 `copilot-zh-v0.1.1.zip`，解压后双击 `启动（无窗口）.vbs`。
+
+            > 非官方汉化，与 GitHub 公司无关。完全免费，不联网、不上传任何文本。
+          files: releases/copilot-zh-v0.1.1.zip
