@@ -1,6 +1,7 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
+del /q "paused.flag" 2>nul
 title GitHub Copilot ZH
 
 where node >nul 2>nul

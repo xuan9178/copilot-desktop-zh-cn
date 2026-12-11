@@ -15,7 +15,9 @@ Set svc = GetObject("winmgmts:\\.\root\cimv2")
 Do
   Set col = svc.ExecQuery("SELECT ProcessId FROM Win32_Process WHERE Name='github.exe'")
   If col.Count > 0 Then
-    If Not InjectorAlive() Then
+    If fso.FileExists(base & "\paused.flag") Then
+      If InjectorAlive() Then StopInjector
+    ElseIf Not InjectorAlive() Then
       sh.Run "cmd /c node src\cli.js start", 0, False
     End If
     Do While col.Count > 0

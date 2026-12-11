@@ -10,4 +10,5 @@ If sh.Run("cmd /c where node >nul 2>nul", 0, True) <> 0 Then
   WScript.Quit
 End If
 
+If fso.FileExists(base & "\paused.flag") Then fso.DeleteFile base & "\paused.flag", True
 sh.Run "cmd /c node src\cli.js start", 0, False
