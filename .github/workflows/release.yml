@@ -23,7 +23,9 @@ jobs:
 
             ## 下载
 
-            下载下面的 `copilot-zh-v0.1.1.zip`，解压后双击 `启动（无窗口）.vbs`。
+            下载下面的 `copilot-zh-v0.1.2.zip`，解压后双击 `启动（无窗口）.vbs`。
+
+            想关掉翻译，双击 `停止.vbs`；想再打开，双击 `开启翻译.vbs`。
 
             > 非官方汉化，与 GitHub 公司无关。完全免费，不联网、不上传任何文本。
-          files: releases/copilot-zh-v0.1.1.zip
+          files: releases/copilot-zh-v0.1.2.zip
